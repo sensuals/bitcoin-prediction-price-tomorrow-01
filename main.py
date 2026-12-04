@@ -1,19 +1,24 @@
 import os
 
-# Coinbase Dec 3 range: open 58,857, breakdown low 52,033.
-# Midpoint (58,857 + 52,033) / 2 = 55,445; the breakdown-hour shelf
-# printed at 55,883, which is 438 above the midpoint.
-OPEN_PRICE = 58857
-LOW_PRICE = 52033
-SHELF = 55883
-TARGET = (OPEN_PRICE + LOW_PRICE) // 2
-SHELF_GAP = SHELF - TARGET
+# Dec 3 flush range (Binance tape): high 59,640, low 50,855, a range of 8,785.
+# A 38.2% retracement from the low: 50,855 + 3,356 = 54,211.
+# Flush midpoint 55,248 is the supply sellers front-run; the same
+# extension below the low, 47,499, is the invalidation target.
+HIGH = 59640
+LOW = 50855
+RANGE = HIGH - LOW
+RETRACE = (RANGE * 382 + 500) // 1000
+TARGET = LOW + RETRACE
+DOWNSIDE = LOW - RETRACE
+MIDPOINT = (HIGH + LOW + 1) // 2
+BOUNCE_HIGH = 53244
 
 ENTRY = (
-    f"Bitcoin closes Sunday at ${TARGET:,}, midpoint of Coinbase's Dec 3 fall "
-    f"from ${OPEN_PRICE:,} to ${LOW_PRICE:,}. Quantum warnings moved 200 dormant BTC, no "
-    f"signature break shown; buyers held $52,000; weekend short-covering "
-    f"stalls ${SHELF_GAP} under ${SHELF:,} shelf. A close under $52,000 voids it to $48,000."
+    f"Bitcoin closes 6 Dec 2026 at ${TARGET:,}. Papers: lattice, not "
+    f"secp256k1. $1.78B longs liquidated, Dec 4 held ${LOW:,}; weekend "
+    f"short-covering clears ${BOUNCE_HIGH:,}, stalls at 38.2% of ${RANGE:,} "
+    f"flush (${LOW:,}+${RETRACE:,}=${TARGET:,}) as sellers front-run "
+    f"${MIDPOINT:,} midpoint. Wrong below ${LOW:,}: ${DOWNSIDE:,}."
 )
 
 

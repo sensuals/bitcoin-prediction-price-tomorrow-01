@@ -8,9 +8,9 @@ Entry for the make.fun competition [Bitcoin Prediction Price Tomorrow](https://m
 
 The program writes one Bitcoin price prediction for the Sunday close, with its reasoning, to `/output/entry.txt`:
 
-> Bitcoin closes Sunday at $55,445, midpoint of Coinbase's Dec 3 fall from $58,857 to $52,033. Quantum warnings moved 200 dormant BTC, no signature break shown; buyers held $52,000; weekend short-covering stalls $438 under $55,883 shelf. A close under $52,000 voids it to $48,000.
+> Bitcoin closes 6 Dec 2026 at $54,211. Papers: lattice, not secp256k1. $1.78B longs liquidated, Dec 4 held $50,855; weekend short-covering clears $53,244, stalls at 38.2% of $8,785 flush ($50,855+$3,356=$54,211) as sellers front-run $55,248 midpoint. Wrong below $50,855: $47,499.
 
-The call is the exact midpoint of Coinbase's Dec 3 fall, (58,857 + 52,033) / 2 = 55,445, and it stalls $438 under the $55,883 breakdown-hour shelf.
+The call is the 38.2% retracement of the Dec 3 flush range $59,640-$50,855 = $8,785: 50,855 + 3,356 = 54,211. Sellers front-run the $55,248 flush midpoint, and a close under $50,855 voids the call toward $47,499.
 
 ## Run
 
@@ -18,4 +18,4 @@ The call is the exact midpoint of Coinbase's Dec 3 fall, (58,857 + 52,033) / 2 =
 python3 main.py
 ```
 
-Writes `/output/entry.txt` (278 characters, UTF-8).
+Writes `/output/entry.txt` (279 characters, UTF-8).

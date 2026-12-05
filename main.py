@@ -1,24 +1,28 @@
 import os
 
-# Dec 3 flush range (Binance tape): high 59,640, low 50,855, a range of 8,785.
-# A 38.2% retracement from the low: 50,855 + 3,356 = 54,211.
-# Flush midpoint 55,248 is the supply sellers front-run; the same
-# extension below the low, 47,499, is the invalidation target.
-HIGH = 59640
-LOW = 50855
-RANGE = HIGH - LOW
-RETRACE = (RANGE * 382 + 500) // 1000
-TARGET = LOW + RETRACE
-DOWNSIDE = LOW - RETRACE
-MIDPOINT = (HIGH + LOW + 1) // 2
-BOUNCE_HIGH = 53244
+# Friday Dec 4 leg: high 53,528 to low 47,410, a leg of 6,118.
+# Short-covering halves the leg: (53,528 + 47,410) / 2 = 50,469.
+# The broken Dec 3 low 50,855 caps the bounce 386 above the call;
+# the symmetric half-leg extension below the low is 44,351, and
+# reclaiming 50,855 opens the 52,900 realized price.
+FRIDAY_HIGH = 53528
+FRIDAY_LOW = 47410
+LEG = FRIDAY_HIGH - FRIDAY_LOW
+HALF_LEG = LEG // 2
+TARGET = (FRIDAY_HIGH + FRIDAY_LOW) // 2
+BROKEN_LOW = 50855
+STALL_GAP = BROKEN_LOW - TARGET
+DOWNSIDE = FRIDAY_LOW - HALF_LEG
+REALIZED_PRICE = 52900  # aggregate cost basis of all coins
 
 ENTRY = (
-    f"Bitcoin closes 6 Dec 2026 at ${TARGET:,}. Papers: lattice, not "
-    f"secp256k1. $1.78B longs liquidated, Dec 4 held ${LOW:,}; weekend "
-    f"short-covering clears ${BOUNCE_HIGH:,}, stalls at 38.2% of ${RANGE:,} "
-    f"flush (${LOW:,}+${RETRACE:,}=${TARGET:,}) as sellers front-run "
-    f"${MIDPOINT:,} midpoint. Wrong below ${LOW:,}: ${DOWNSIDE:,}."
+    f"BTC Dec 6 close: ${TARGET:,}. Friday high ${FRIDAY_HIGH:,}→"
+    f"${FRIDAY_LOW:,}: $663M liquidated, 80% long, record $4B losses, "
+    f"Fear 3. Shorts cover half: (${FRIDAY_HIGH:,}+${FRIDAY_LOW:,})/2, "
+    f"stalls ${STALL_GAP:,} under broken ${BROKEN_LOW:,} as ETF outflows "
+    f"pause. Below ${FRIDAY_LOW:,}: ${DOWNSIDE:,} "
+    f"(${FRIDAY_LOW:,}-${HALF_LEG:,}); above: ${REALIZED_PRICE:,} "
+    f"realized price."
 )
 
 

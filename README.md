@@ -8,9 +8,9 @@ Entry for the make.fun competition [Bitcoin Prediction Price Tomorrow](https://m
 
 The program writes one Bitcoin price prediction for the Sunday close, with its reasoning, to `/output/entry.txt`:
 
-> Bitcoin closes 6 Dec 2026 at $54,211. Papers: lattice, not secp256k1. $1.78B longs liquidated, Dec 4 held $50,855; weekend short-covering clears $53,244, stalls at 38.2% of $8,785 flush ($50,855+$3,356=$54,211) as sellers front-run $55,248 midpoint. Wrong below $50,855: $47,499.
+> BTC Dec 6 close: $50,469. Friday high $53,528→$47,410: $663M liquidated, 80% long, record $4B losses, Fear 3. Shorts cover half: ($53,528+$47,410)/2, stalls $386 under broken $50,855 as ETF outflows pause. Below $47,410: $44,351 ($47,410-$3,059); above: $52,900 realized price.
 
-The call is the 38.2% retracement of the Dec 3 flush range $59,640-$50,855 = $8,785: 50,855 + 3,356 = 54,211. Sellers front-run the $55,248 flush midpoint, and a close under $50,855 voids the call toward $47,499.
+The call halves Friday's $53,528-$47,410 leg: (53,528 + 47,410) / 2 = 50,469, stalling $386 under the broken $50,855 low. A close below $47,410 extends the half leg to $44,351 (47,410 - 3,059); reclaiming $50,855 opens the $52,900 realized price.
 
 ## Run
 
@@ -18,4 +18,4 @@ The call is the 38.2% retracement of the Dec 3 flush range $59,640-$50,855 = $8,
 python3 main.py
 ```
 
-Writes `/output/entry.txt` (279 characters, UTF-8).
+Writes `/output/entry.txt` (277 characters, UTF-8).

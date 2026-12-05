@@ -8,9 +8,9 @@ Entry for the make.fun competition [Bitcoin Prediction Price Tomorrow](https://m
 
 The program writes one Bitcoin price prediction for the Sunday close, with its reasoning, to `/output/entry.txt`:
 
-> BTC Dec 6 close: $50,469. Friday high $53,528→$47,410: $663M liquidated, 80% long, record $4B losses, Fear 3. Shorts cover half: ($53,528+$47,410)/2, stalls $386 under broken $50,855 as ETF outflows pause. Below $47,410: $44,351 ($47,410-$3,059); above: $52,900 realized price.
+> BTC Dec 6 close: $43,857. Saturday $45,937→$41,777 (Reuters -13.8%); Friday closed $45,500. Shorts cover half: ($45,937+$41,777)/2, stalls $1,643 under $45,500, sellers defend it, ETF shut, Fear 3. Below $41,777: $39,697 ($41,777-$2,080); above $45,500: $48,017 ($45,937+$2,080).
 
-The call halves Friday's $53,528-$47,410 leg: (53,528 + 47,410) / 2 = 50,469, stalling $386 under the broken $50,855 low. A close below $47,410 extends the half leg to $44,351 (47,410 - 3,059); reclaiming $50,855 opens the $52,900 realized price.
+The call halves Saturday's $45,937-$41,777 leg: (45,937 + 41,777) / 2 = 43,857, stalling $1,643 under Friday's $45,500 close. A close below $41,777 extends the half leg to $39,697 (41,777 - 2,080); reclaiming $45,500 opens the symmetric $48,017 (45,937 + 2,080). Entry is 279 characters.
 
 ## Run
 

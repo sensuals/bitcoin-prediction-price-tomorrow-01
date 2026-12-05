@@ -1,28 +1,30 @@
 import os
 
-# Friday Dec 4 leg: high 53,528 to low 47,410, a leg of 6,118.
-# Short-covering halves the leg: (53,528 + 47,410) / 2 = 50,469.
-# The broken Dec 3 low 50,855 caps the bounce 386 above the call;
-# the symmetric half-leg extension below the low is 44,351, and
-# reclaiming 50,855 opens the 52,900 realized price.
-FRIDAY_HIGH = 53528
-FRIDAY_LOW = 47410
-LEG = FRIDAY_HIGH - FRIDAY_LOW
+# Saturday Dec 5 leg (CoinGlass daily candle): high 45,937 to low 41,777,
+# a leg of 4,160, after Friday Dec 4 closed at 45,500 (Binance).
+# Sunday short-covering halves the Saturday leg:
+# (45,937 + 41,777) / 2 = 43,857, stalling 1,643 under Friday's close
+# as sellers defend it while ETFs are shut. The symmetric half-leg
+# extension below the low is 39,697; reclaiming Friday's close opens
+# the symmetric extension above the high, 48,017.
+SAT_HIGH = 45937
+SAT_LOW = 41777
+LEG = SAT_HIGH - SAT_LOW
 HALF_LEG = LEG // 2
-TARGET = (FRIDAY_HIGH + FRIDAY_LOW) // 2
-BROKEN_LOW = 50855
-STALL_GAP = BROKEN_LOW - TARGET
-DOWNSIDE = FRIDAY_LOW - HALF_LEG
-REALIZED_PRICE = 52900  # aggregate cost basis of all coins
+TARGET = (SAT_HIGH + SAT_LOW) // 2
+FRIDAY_CLOSE = 45500
+STALL_GAP = FRIDAY_CLOSE - TARGET
+DOWNSIDE = SAT_LOW - HALF_LEG
+UPSIDE = SAT_HIGH + HALF_LEG
 
 ENTRY = (
-    f"BTC Dec 6 close: ${TARGET:,}. Friday high ${FRIDAY_HIGH:,}→"
-    f"${FRIDAY_LOW:,}: $663M liquidated, 80% long, record $4B losses, "
-    f"Fear 3. Shorts cover half: (${FRIDAY_HIGH:,}+${FRIDAY_LOW:,})/2, "
-    f"stalls ${STALL_GAP:,} under broken ${BROKEN_LOW:,} as ETF outflows "
-    f"pause. Below ${FRIDAY_LOW:,}: ${DOWNSIDE:,} "
-    f"(${FRIDAY_LOW:,}-${HALF_LEG:,}); above: ${REALIZED_PRICE:,} "
-    f"realized price."
+    f"BTC Dec 6 close: ${TARGET:,}. Saturday ${SAT_HIGH:,}→"
+    f"${SAT_LOW:,} (Reuters -13.8%); Friday closed ${FRIDAY_CLOSE:,}. "
+    f"Shorts cover half: (${SAT_HIGH:,}+${SAT_LOW:,})/2, stalls "
+    f"${STALL_GAP:,} under ${FRIDAY_CLOSE:,}, sellers defend it, "
+    f"ETF shut, Fear 3. Below ${SAT_LOW:,}: ${DOWNSIDE:,} "
+    f"(${SAT_LOW:,}-${HALF_LEG:,}); above ${FRIDAY_CLOSE:,}: "
+    f"${UPSIDE:,} (${SAT_HIGH:,}+${HALF_LEG:,})."
 )
 
 
